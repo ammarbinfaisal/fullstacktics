@@ -21,11 +21,15 @@
     >
     <meta name="twitter:card" content="summary">
 
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b0b0a" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#FFF6EC">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" href="assets/fonts/IntelOneMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="modulepreload" href="assets/vendor/three/build/three.module.js">
+    <link rel="preload" href="assets/models/ft-logo.glb" as="fetch" type="model/gltf-binary" crossorigin>
     <link rel="stylesheet" href="styles.css">
 
     <script type="application/ld+json">
@@ -57,17 +61,32 @@
         }
       }
     </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js",
+          "three/addons/": "./assets/vendor/three/addons/"
+        }
+      }
+    </script>
+    <script type="module" src="assets/js/scene.js"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
 
+    <!-- 3D stage: models exported from Blender, camera follows the section in view -->
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="stage-fallback" aria-hidden="true">
+      <img src="assets/brand/ft-mark.svg" alt="" width="260" height="260">
+    </div>
+
     <div class="site-shell">
       <header class="site-header" aria-label="Site header">
         <a class="brand" href="#top" aria-label="Fullstacktics home">
-          <span class="brand-mark" aria-hidden="true">ft</span>
-          <span>fullstacktics</span>
+          <img class="brand-mark" src="assets/brand/ft-mark.svg" alt="" width="34" height="34">
+          <span>fullstack<em>tics</em></span>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
@@ -81,10 +100,10 @@
       </header>
 
       <main id="content">
-        <section class="hero" id="top" aria-labelledby="hero-title">
-          <div class="hero-copy">
+        <section class="hero" id="top" aria-labelledby="hero-title" data-station="hero">
+          <div class="panel panel-hero">
             <p class="eyebrow">SEO · PPC · Web development · Design</p>
-            <h1 id="hero-title">Websites that get found, then get chosen.</h1>
+            <h1 id="hero-title">Websites that get found, then get <span class="hl">chosen.</span></h1>
             <p class="hero-lede">
               Traffic and the site it lands on are one problem, usually split across two agencies
               who blame each other. We design and build the site, then bring the search and paid
@@ -105,21 +124,19 @@
             </ul>
           </div>
 
-          <div class="hero-visual" aria-label="The path from search to lead">
-            <div class="diagram-panel">
-              <p class="diagram-title">Visitor path</p>
-              <div class="diagram-flow">
-                <span>Query</span>
-                <span>Click</span>
-                <span>Page</span>
-                <span>Action</span>
-                <strong>Tracked lead</strong>
-              </div>
-              <div class="diagram-notes" aria-label="Who owns each step">
-                <p><span>01</span> SEO and PPC decide which queries reach you, and at what cost</p>
-                <p><span>02</span> design and development decide whether the page earns the action</p>
-                <p><span>03</span> tracking ties the lead back to the query that paid for it</p>
-              </div>
+          <div class="panel diagram-panel" aria-label="The path from search to lead">
+            <p class="diagram-title">Visitor path</p>
+            <div class="diagram-flow">
+              <span>Query</span>
+              <span>Click</span>
+              <span>Page</span>
+              <span>Action</span>
+              <strong>Tracked lead</strong>
+            </div>
+            <div class="diagram-notes" aria-label="Who owns each step">
+              <p><span>01</span> SEO and PPC decide which queries reach you, and at what cost</p>
+              <p><span>02</span> design and development decide whether the page earns the action</p>
+              <p><span>03</span> tracking ties the lead back to the query that paid for it</p>
             </div>
           </div>
         </section>
@@ -133,18 +150,18 @@
           <span>Conversion tracking</span>
         </section>
 
-        <section class="section work-section" id="work" aria-labelledby="work-title">
-          <div class="section-heading">
+        <section class="section work-section" id="work" aria-labelledby="work-title" data-station="work">
+          <div class="panel section-heading">
             <p class="eyebrow">Selected work</p>
             <h2 id="work-title">Live sites. Open them and look.</h2>
             <p>
-              Both of these are live right now. Check how fast they load, how they read on your
+              All three are live right now. Check how fast they load, how they read on your
               phone, and whether the next step is clear.
             </p>
           </div>
 
           <div class="work-list">
-            <article class="work-item">
+            <article class="panel work-item">
               <a
                 class="work-shot"
                 href="https://thepureshilajit.com"
@@ -175,7 +192,7 @@
               </div>
             </article>
 
-            <article class="work-item">
+            <article class="panel work-item">
               <a
                 class="work-shot"
                 href="https://abdulsamadwani.com"
@@ -206,7 +223,7 @@
               </div>
             </article>
 
-            <article class="work-item">
+            <article class="panel work-item">
               <a
                 class="work-shot"
                 href="https://rockvest.vercel.app/en"
@@ -239,22 +256,22 @@
           </div>
         </section>
 
-        <section class="section problem-section" aria-labelledby="problem-title">
-          <div>
+        <section class="section problem-section" aria-labelledby="problem-title" data-station="problem">
+          <div class="panel section-heading">
             <p class="eyebrow">The pattern</p>
             <h2 id="problem-title">Good traffic, wrong page. Good page, no traffic.</h2>
           </div>
 
           <div class="problem-grid">
-            <article>
+            <article class="panel">
               <h3>Ad spend lands on the homepage</h3>
               <p>Every campaign points at one generic page that answers none of the searches. You pay full price for the click and lose the visitor in the first three seconds.</p>
             </article>
-            <article>
+            <article class="panel">
               <h3>A redesign that wiped out rankings</h3>
               <p>The new site looks better and ranks worse. URLs changed without redirects, content was cut, and the pages Google trusted are now gone.</p>
             </article>
-            <article>
+            <article class="panel">
               <h3>Nobody can say which channel works</h3>
               <p>Ads, search, and the site report numbers that don't agree. Without conversion tracking you can't tell what to cut, so budget goes where the loudest report says.</p>
             </article>
@@ -262,7 +279,7 @@
         </section>
 
         <section class="section services-section" id="services" aria-labelledby="services-title">
-          <div class="section-heading">
+          <div class="panel section-heading" data-station="seo">
             <p class="eyebrow">Services</p>
             <h2 id="services-title">The site and the traffic. One team.</h2>
             <p>
@@ -273,7 +290,7 @@
           </div>
 
           <div class="service-list">
-            <article class="service-item">
+            <article class="panel service-item" data-station="seo">
               <span>01</span>
               <div>
                 <p class="service-tag">Growth</p>
@@ -287,7 +304,7 @@
                 </ul>
               </div>
             </article>
-            <article class="service-item">
+            <article class="panel service-item" data-station="ppc">
               <span>02</span>
               <div>
                 <p class="service-tag">Growth</p>
@@ -301,7 +318,7 @@
                 </ul>
               </div>
             </article>
-            <article class="service-item">
+            <article class="panel service-item" data-station="web">
               <span>03</span>
               <div>
                 <p class="service-tag">Build</p>
@@ -315,7 +332,7 @@
                 </ul>
               </div>
             </article>
-            <article class="service-item">
+            <article class="panel service-item" data-station="design">
               <span>04</span>
               <div>
                 <p class="service-tag">Build</p>
@@ -332,29 +349,29 @@
           </div>
         </section>
 
-        <section class="section approach-section" id="approach" aria-labelledby="approach-title">
-          <div class="section-heading compact">
+        <section class="section approach-section" id="approach" aria-labelledby="approach-title" data-station="approach">
+          <div class="panel section-heading compact">
             <p class="eyebrow">Approach</p>
             <h2 id="approach-title">Measure first, then spend.</h2>
           </div>
 
           <ol class="process-list">
-            <li>
+            <li class="panel">
               <span>Audit</span>
               <h3>Audit what you have</h3>
               <p>We go through the site, the ad accounts, and the analytics, and you get a written list of what is broken, what is wasting money, and what to do first.</p>
             </li>
-            <li>
+            <li class="panel">
               <span>Track</span>
               <h3>Fix the tracking</h3>
               <p>Conversions are set up and checked before a single budget changes. Until we can see which clicks become leads, every decision is a guess.</p>
             </li>
-            <li>
+            <li class="panel">
               <span>Build</span>
               <h3>Build and launch</h3>
               <p>We ship the pages, campaigns, and technical fixes in that order of payoff. Redirects and rankings are protected through every launch.</p>
             </li>
-            <li>
+            <li class="panel">
               <span>Grow</span>
               <h3>Report, then hand over</h3>
               <p>Monthly reports in plain numbers: traffic, cost, leads. The accounts, code, and analytics stay in your name from day one, so you can leave whenever you like.</p>
@@ -362,8 +379,8 @@
           </ol>
         </section>
 
-        <section class="contact-section" id="contact" aria-labelledby="contact-title">
-          <div>
+        <section class="section contact-section" id="contact" aria-labelledby="contact-title" data-station="contact">
+          <div class="panel contact-main">
             <p class="eyebrow">Contact</p>
             <h2 id="contact-title">Start with a short call about your site.</h2>
             <p>
@@ -396,11 +413,11 @@
                 rel="noopener noreferrer"
               >Book 15 minutes</a>
             </div>
-          </div>
 
-          <div class="contact-card">
-            <p>Email</p>
-            <a href="mailto:ammar@fullstacktics.com">ammar@fullstacktics.com</a>
+            <div class="contact-card">
+              <p>Email</p>
+              <a href="mailto:ammar@fullstacktics.com">ammar@fullstacktics.com</a>
+            </div>
           </div>
         </section>
       </main>
