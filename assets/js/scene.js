@@ -38,7 +38,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.background = C.cream.clone();
-scene.fog = new THREE.Fog(C.cream, 15, 34);
+scene.fog = new THREE.Fog(C.cream, 20, 44);
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -67,7 +67,7 @@ ground.receiveShadow = true;
 scene.add(ground);
 
 // ---------------------------------------------------------------- stations
-const GAP = 11;
+const GAP = 14;
 const STATION_ORDER = ["hero", "work", "problem", "seo", "ppc", "web", "design", "approach", "contact"];
 const stations = {};
 STATION_ORDER.forEach((name, i) => {
@@ -317,7 +317,7 @@ resize();
 
 // camera framing: on wide screens the subject sits in the right half (copy is on the left);
 // on narrow screens it sits in the upper part of the screen behind the cards.
-const camPos = new THREE.Vector3(0, 0.6, 13);
+const camPos = new THREE.Vector3(0, 0.6, 17.5);
 const camLook = new THREE.Vector3();
 const desiredPos = new THREE.Vector3();
 const desiredLook = new THREE.Vector3();
@@ -327,11 +327,11 @@ let first = true;
 function frame(st) {
   const p = st.holder.position;
   if (wide) {
-    desiredLook.set(p.x - 2.9, p.y + 0.1, p.z);
-    desiredPos.set(p.x - 2.9 + pointerSmooth.x * 0.6, p.y + 0.7 - pointerSmooth.y * 0.35, p.z + 13);
+    desiredLook.set(p.x - 3.9, p.y + 0.1, p.z);
+    desiredPos.set(p.x - 3.9 + pointerSmooth.x * 0.6, p.y + 0.9 - pointerSmooth.y * 0.35, p.z + 17.5);
   } else {
-    desiredLook.set(p.x, p.y - 1.6, p.z);
-    desiredPos.set(p.x + pointerSmooth.x * 0.3, p.y + 0.2, p.z + 15.5);
+    desiredLook.set(p.x, p.y - 2.2, p.z);
+    desiredPos.set(p.x + pointerSmooth.x * 0.3, p.y + 0.2, p.z + 20.5);
   }
 }
 
