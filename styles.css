@@ -39,13 +39,13 @@
   --radius: 22px;
   --radius-sm: 14px;
 
-  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
-  --step--1: clamp(0.84rem, 0.81rem + 0.15vw, 0.92rem);
-  --step-0: clamp(1rem, 0.97rem + 0.16vw, 1.08rem);
-  --step-1: clamp(1.33rem, 1.24rem + 0.46vw, 1.6rem);
-  --step-2: clamp(1.78rem, 1.52rem + 1.28vw, 2.55rem);
-  --step-3: clamp(2.37rem, 1.75rem + 3.05vw, 4.05rem);
-  --step-4: clamp(2.8rem, 1.9rem + 4.6vw, 5.6rem);
+  --step--2: clamp(0.68rem, 0.66rem + 0.08vw, 0.72rem);
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --step-0: clamp(0.92rem, 0.9rem + 0.12vw, 0.98rem);
+  --step-1: clamp(1.12rem, 1.06rem + 0.3vw, 1.3rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.75vw, 1.95rem);
+  --step-3: clamp(1.85rem, 1.5rem + 1.75vw, 2.9rem);
+  --step-4: clamp(2.2rem, 1.65rem + 2.75vw, 3.8rem);
 
   --space-2xs: clamp(0.375rem, 0.36rem + 0.08vw, 0.44rem);
   --space-xs: clamp(0.5rem, 0.47rem + 0.15vw, 0.625rem);
@@ -58,7 +58,7 @@
   --font-sans: Jost, "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Intel One Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --content: min(36rem, 100%);
+  --content: min(32rem, 100%);
   --max: 76rem;
 }
 
@@ -179,7 +179,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-md); }
   display: grid; align-content: center; gap: var(--space-lg);
   padding: var(--space-xl) 0 var(--space-2xl);
 }
-.panel-hero { max-width: 40rem; padding: var(--space-xl) var(--space-lg); }
+.panel-hero { max-width: 34rem; padding: var(--space-xl) var(--space-lg); }
 .hero h1 { font-size: var(--step-4); margin-bottom: var(--space-md); }
 .hl {
   color: var(--accent);
@@ -193,7 +193,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-md); }
   background: var(--surface-strong); color: var(--muted);
 }
 
-.diagram-panel { max-width: 40rem; padding: var(--space-md) var(--space-lg); }
+.diagram-panel { max-width: 34rem; padding: var(--space-md) var(--space-lg); }
 .diagram-title { font-family: var(--font-mono); font-size: var(--step--2); text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); margin-bottom: var(--space-xs); }
 .diagram-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: var(--space-sm); }
 .diagram-flow span, .diagram-flow strong {
