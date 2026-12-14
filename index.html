@@ -3,35 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fullstacktics | SEO, PPC, Web Development and Design Agency</title>
+    <title>Fullstacktics | AI Assistants and Workflow Automation (n8n, Make)</title>
     <meta
       name="description"
-      content="Fullstacktics is an SEO, PPC, web development and design agency. We design and build fast websites, then fill them with search and paid traffic you can trace to revenue."
+      content="Fullstacktics builds AI assistants that answer from your own documents, WhatsApp agents that can use tools, and n8n and Make automations that move data between the tools you already use."
     >
     <link rel="canonical" href="https://fullstacktics.com/">
     <meta name="robots" content="index, follow">
-
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fullstacktics">
     <meta property="og:url" content="https://fullstacktics.com/">
-    <meta property="og:title" content="Fullstacktics | SEO, PPC, Web Development and Design">
+    <meta property="og:title" content="Fullstacktics | AI Assistants and Workflow Automation">
     <meta
       property="og:description"
-      content="One team for the site and the traffic: design, development, SEO and paid search, measured to the lead."
+      content="Assistants that answer from your documents. Automations that carry the work between your tools."
     >
     <meta name="twitter:card" content="summary">
-
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#FFF6EC">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fbf1c7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#282828" media="(prefers-color-scheme: dark)">
+    <script>
+      // Apply the saved theme before first paint (no attribute = follow the OS).
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" href="assets/fonts/IntelOneMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="modulepreload" href="assets/vendor/three/build/three.module.js">
-    <link rel="preload" href="assets/models/ft-logo.glb" as="fetch" type="model/gltf-binary" crossorigin>
     <link rel="stylesheet" href="styles.css">
-
+    <script defer src="assets/site.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,139 +43,279 @@
         "name": "Fullstacktics",
         "url": "https://fullstacktics.com/",
         "email": "ammar@fullstacktics.com",
-        "description": "SEO, PPC, web development and design agency.",
+        "description": "AI assistants and workflow automation for businesses.",
         "knowsAbout": [
-          "Search engine optimization",
-          "Technical SEO",
-          "Pay-per-click advertising",
-          "Google Ads",
-          "Web development",
-          "Web design",
-          "Conversion tracking"
+          "Retrieval-augmented generation",
+          "AI agents",
+          "WhatsApp automation",
+          "Workflow automation",
+          "n8n",
+          "Make",
+          "API integration"
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Services",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "PPC management" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web development" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web and UI design" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Knowledge assistants" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Messaging agents" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workflow automation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Integrations and handover" } }
           ]
         }
       }
     </script>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "./assets/vendor/three/build/three.module.js",
-          "three/addons/": "./assets/vendor/three/addons/"
-        }
-      }
-    </script>
-    <script type="module" src="assets/js/scene.js"></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-
-    <!-- 3D stage: models exported from Blender, camera follows the section in view -->
-    <canvas id="stage" aria-hidden="true"></canvas>
-    <div class="stage-fallback" aria-hidden="true">
-      <img src="assets/brand/ft-mark.svg" alt="" width="260" height="260">
-    </div>
-
     <div class="site-shell">
       <header class="site-header" aria-label="Site header">
         <a class="brand" href="#top" aria-label="Fullstacktics home">
           <img class="brand-mark" src="assets/brand/ft-mark.svg" alt="" width="34" height="34">
           <span>fullstack<em>tics</em></span>
         </a>
-
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#work">Work</a>
           <a href="#services">Services</a>
-          <a href="#approach">Approach</a>
+          <a href="#agent">How it works</a>
+          <a href="#work">Work</a>
           <a href="#contact">Contact</a>
         </nav>
-
+        <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+          <button type="button" role="radio" data-theme-choice="system" aria-checked="true" aria-label="System theme" title="System">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" role="radio" data-theme-choice="light" aria-checked="false" aria-label="Light theme" title="Light" tabindex="-1">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></g></svg>
+          </button>
+          <button type="button" role="radio" data-theme-choice="dark" aria-checked="false" aria-label="Dark theme" title="Dark" tabindex="-1">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg>
+          </button>
+        </div>
         <a class="header-cta" href="mailto:ammar@fullstacktics.com">Email us</a>
       </header>
 
       <main id="content">
         <section class="hero" id="top" aria-labelledby="hero-title" data-station="hero">
           <div class="panel panel-hero">
-            <p class="eyebrow">SEO · PPC · Web development · Design</p>
-            <h1 id="hero-title">Websites that get found, then get <span class="hl">chosen.</span></h1>
+            <p class="eyebrow">AI assistants · Workflow automation</p>
+            <h1 id="hero-title">Your business runs on messages and copy-paste. We make it <span class="hl">flow.</span></h1>
             <p class="hero-lede">
-              Traffic and the site it lands on are one problem, usually split across two agencies
-              who blame each other. We design and build the site, then bring the search and paid
-              traffic to it, and track every visit through to the lead.
+              We build AI assistants that answer from your own documents, and automations in n8n or
+              Make that move data between the tools you already use. Fewer things typed twice, and
+              fewer enquiries waiting for a reply.
             </p>
-
             <div class="hero-actions" aria-label="Primary actions">
               <a class="button button-primary" href="mailto:ammar@fullstacktics.com">
-                Tell us about your site
+                Tell us what your team repeats
               </a>
-              <a class="button button-secondary" href="#work">See our work</a>
+              <a class="button button-secondary" href="#services">See what we build</a>
             </div>
-
             <ul class="proof-list" aria-label="How we work">
-              <li>Tracking before spend</li>
-              <li>Speed is a design brief</li>
-              <li>Direct with the people doing the work</li>
+              <li>Answers cite their source</li>
+              <li>A person takes over when it should</li>
+              <li>Runs in your accounts</li>
             </ul>
-          </div>
-
-          <div class="panel diagram-panel" aria-label="The path from search to lead">
-            <p class="diagram-title">Visitor path</p>
-            <div class="diagram-flow">
-              <span>Query</span>
-              <span>Click</span>
-              <span>Page</span>
-              <span>Action</span>
-              <strong>Tracked lead</strong>
-            </div>
-            <div class="diagram-notes" aria-label="Who owns each step">
-              <p><span>01</span> SEO and PPC decide which queries reach you, and at what cost</p>
-              <p><span>02</span> design and development decide whether the page earns the action</p>
-              <p><span>03</span> tracking ties the lead back to the query that paid for it</p>
-            </div>
           </div>
         </section>
 
-        <section class="capability-strip" aria-label="What Fullstacktics does">
-          <span>SEO</span>
-          <span>PPC</span>
-          <span>Web development</span>
-          <span>Design</span>
-          <span>Landing pages</span>
-          <span>Conversion tracking</span>
+        <section class="capability-strip" aria-label="What Fullstacktics builds">
+          <span>Knowledge assistants</span>
+          <span>WhatsApp agents</span>
+          <span>n8n</span>
+          <span>Make</span>
+          <span>CRM and Sheets sync</span>
+          <span>Human handoff</span>
+        </section>
+
+        <!-- Agent trace: typed out as you scroll (assets/site.js). Each data-chapter matches a
+             section's data-station. It is an illustration, and labelled as one. -->
+        <aside class="trace" aria-labelledby="trace-title">
+          <div class="trace-bar" aria-hidden="true"><i></i><i></i><i></i><span>agent-trace — whatsapp</span></div>
+          <p class="visually-hidden" id="trace-title">
+            Illustration of an agent handling one WhatsApp enquiry: it receives the message,
+            retrieves passages from the price list and unit notes, checks availability, holds a
+            viewing slot, replies with a citation, logs the lead to the CRM and a sheet, and hands a
+            payment-plan question to a person.
+          </p>
+<pre class="trace-body" aria-hidden="true"><span data-chapter="hero"><span class="c"># sample run, for illustration</span>
+<span class="p">$</span> agent listen <span class="k">--channel</span> whatsapp
+<span class="ok">✓</span> listening for messages
+</span><span data-chapter="leaks">
+<span class="w">← 21:47</span> <span class="c">customer</span>
+  <span class="s">"Hi, is the 2-bed still available?
+   What's the price, and can I see it
+   this weekend?"</span>
+</span><span data-chapter="services">
+<span class="p">→</span> <span class="k">retrieve</span> <span class="s">"2-bed availability price"</span>
+  ├ price-list.pdf   p.3    <span class="n">0.91</span>
+  ├ unit-B204.md            <span class="n">0.88</span>
+  └ viewing-policy.md       <span class="n">0.74</span>
+</span><span data-chapter="agent">
+<span class="p">→</span> <span class="k">tool</span> check_availability({ <span class="s">"unit"</span>: <span class="s">"B204"</span> })
+  <span class="ok">←</span> { <span class="s">"available"</span>: <span class="n">true</span> }
+<span class="p">→</span> <span class="k">tool</span> hold_viewing({ <span class="s">"unit"</span>: <span class="s">"B204"</span>,
+                     <span class="s">"slot"</span>: <span class="s">"Sat 11:00"</span> })
+  <span class="ok">←</span> { <span class="s">"status"</span>: <span class="s">"held"</span> }
+</span><span data-chapter="work">
+<span class="p">→</span> <span class="k">reply</span>
+  <span class="s">"Yes, B204 is available. The price is
+   on page 3 of our price list. I've held
+   Saturday 11:00 for a viewing: reply
+   YES to confirm."</span>
+  <span class="c">cites: price-list.pdf p.3, unit-B204.md</span>
+</span><span data-chapter="approach">
+<span class="p">→</span> <span class="k">n8n</span> lead.created → crm.upsert → sheet.append
+  <span class="ok">✓</span> crm    contact updated
+  <span class="ok">✓</span> sheet  row appended
+</span><span data-chapter="contact">
+<span class="w">← 21:49</span> <span class="s">"Do you offer a payment plan?"</span>
+  <span class="w">!</span> not in sources
+<span class="p">→</span> <span class="k">handoff</span> sales team, summary attached
+<span class="ok">✓</span> run complete: 2 tools, 1 handoff
+</span><span class="cursor"></span></pre>
+          <p class="trace-note">Sample run for illustration, not a real customer.</p>
+        </aside>
+
+        <section class="section problem-section" aria-labelledby="problem-title" data-station="leaks">
+          <div class="panel section-heading">
+            <p class="eyebrow">Where time leaks</p>
+            <h2 id="problem-title">The work between your tools is the work nobody owns.</h2>
+          </div>
+          <div class="problem-grid">
+            <article class="panel">
+              <h3>Enquiries wait hours for a first reply</h3>
+              <p>Messages arrive on WhatsApp, forms and email after hours and over lunch. By the time someone answers, the customer has already asked two competitors.</p>
+            </article>
+            <article class="panel">
+              <h3>Answers live in PDFs and old chats</h3>
+              <p>Prices, policies and specs sit in files only two people know how to find. Everyone else asks them, so their own work waits.</p>
+            </article>
+            <article class="panel">
+              <h3>The same data typed into three places</h3>
+              <p>A new customer goes into the chat, then a spreadsheet, then the CRM, then an invoice. Each copy is another chance for a typo or a missed follow-up.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section services-section" id="services" aria-labelledby="services-title" data-station="services">
+          <div class="panel section-heading">
+            <p class="eyebrow">Services</p>
+            <h2 id="services-title">Assistants that answer. Automations that carry the work.</h2>
+            <p>
+              An assistant talks to people, and the automation acts on what it hears. Each is useful
+              alone, and they're usually more useful together.
+            </p>
+          </div>
+          <div class="service-list">
+            <article class="panel service-item">
+              <span>01</span>
+              <div>
+                <p class="service-tag">Assist</p>
+                <h3>Knowledge assistant</h3>
+                <p>Retrieval over your own documents: price lists, policies, product specs, past answers. Every answer cites the passage it came from, and questions it can't ground go to a person instead of being guessed.</p>
+                <ul class="service-points" aria-label="Knowledge assistant deliverables">
+                  <li>Document ingestion</li>
+                  <li>Hybrid search</li>
+                  <li>Source citations</li>
+                  <li>Eval set</li>
+                </ul>
+              </div>
+            </article>
+            <article class="panel service-item">
+              <span>02</span>
+              <div>
+                <p class="service-tag">Assist</p>
+                <h3>Messaging agents</h3>
+                <p>An agent on WhatsApp or your website that replies in seconds and can use tools: check availability, look up an order, book a slot. When it should stop, it hands the chat to a person with a summary.</p>
+                <ul class="service-points" aria-label="Messaging agent deliverables">
+                  <li>WhatsApp</li>
+                  <li>Web chat</li>
+                  <li>Tool calls</li>
+                  <li>Human handoff</li>
+                </ul>
+              </div>
+            </article>
+            <article class="panel service-item">
+              <span>03</span>
+              <div>
+                <p class="service-tag">Automate</p>
+                <h3>Workflow automation</h3>
+                <p>n8n or Make flows between the tools you already pay for: forms, CRM, Google Sheets, email, invoices, payments. Each flow has error alerts, so a failed step reaches someone instead of failing silently.</p>
+                <ul class="service-points" aria-label="Workflow automation deliverables">
+                  <li>n8n</li>
+                  <li>Make</li>
+                  <li>Webhooks</li>
+                  <li>Error alerts</li>
+                </ul>
+              </div>
+            </article>
+            <article class="panel service-item">
+              <span>04</span>
+              <div>
+                <p class="service-tag">Automate</p>
+                <h3>Integrations and handover</h3>
+                <p>Where no ready-made connector exists, we write the API code that joins the tools. Workflows, keys and accounts stay in your name, with a written runbook for each flow.</p>
+                <ul class="service-points" aria-label="Integration deliverables">
+                  <li>Custom APIs</li>
+                  <li>Your accounts</li>
+                  <li>Runbooks</li>
+                  <li>Monitoring</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section agent-section" id="agent" aria-labelledby="agent-title" data-station="agent">
+          <div class="panel section-heading">
+            <p class="eyebrow">Inside an agent</p>
+            <h2 id="agent-title">What happens when a message arrives.</h2>
+            <p>
+              This is how our WhatsApp agent works: one number, automatic replies, and tools it can
+              call. Most businesses' enquiries fit this pattern.
+            </p>
+          </div>
+          <div class="panel diagram-panel" aria-label="The path of one message">
+            <p class="diagram-title">One message, end to end</p>
+            <div class="diagram-flow">
+              <span>Message</span>
+              <span>Retrieve</span>
+              <span>Tool call</span>
+              <span>Reply</span>
+              <strong>Person, if needed</strong>
+            </div>
+            <ol class="agent-steps">
+              <li><span>Receive</span> The message arrives on the business's WhatsApp number, with the chat history the agent is allowed to see.</li>
+              <li><span>Retrieve</span> It pulls the relevant passages from your documents, and the customer's record if there is one.</li>
+              <li><span>Act</span> If the question needs live data or an action, it calls a tool: check stock, quote a price, book a slot, create a lead.</li>
+              <li><span>Reply</span> It answers from what it found. If the topic is off-limits or the answer isn't in your sources, it hands the chat to a person.</li>
+            </ol>
+          </div>
         </section>
 
         <section class="section work-section" id="work" aria-labelledby="work-title" data-station="work">
           <div class="panel section-heading">
             <p class="eyebrow">Selected work</p>
-            <h2 id="work-title">Live sites. Open them and look.</h2>
+            <h2 id="work-title">Sites we've designed and built.</h2>
             <p>
-              All three are live right now. Check how fast they load, how they read on your
-              phone, and whether the next step is clear.
+              Before automation, we built websites, and these are all live. Open them and judge
+              the craft for yourself.
             </p>
           </div>
-
           <div class="work-list">
             <article class="panel work-item">
               <a
                 class="work-shot"
-                href="https://thepureshilajit.com"
+                href="https://tameer.fyi"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open thepureshilajit.com"
+                aria-label="Open tameer.fyi"
               >
                 <img
-                  src="assets/work/pureshilajit.jpg"
-                  alt="The Pure Shilajit homepage: dark hero with gold serif wordmark and Shop Now button"
+                  src="assets/work/tameer.jpg"
+                  alt="Tameer Infra Developers homepage: large serif headline 'We build what lasts.' with Explore residences and Book a site visit buttons"
                   width="1200"
                   height="750"
                   loading="lazy"
@@ -179,50 +323,12 @@
                 >
               </a>
               <div class="work-meta">
-                <p class="work-kind">Ecommerce · Design + development</p>
-                <h3>The Pure Shilajit</h3>
-                <p>A premium storefront for Himalayan shilajit resin. The page brings the purity evidence (sourcing, lab testing, certificates) up front, because in supplements that's what decides the sale. There are also separate paths for retail and wholesale buyers.</p>
-                <a class="work-link" href="https://thepureshilajit.com" target="_blank" rel="noopener noreferrer">thepureshilajit.com ↗</a>
-                <!-- TESTIMONIAL: add only after the client approves the exact wording.
-                <blockquote class="work-quote">
-                  <p>“…”</p>
-                  <footer>Name, Role, The Pure Shilajit</footer>
-                </blockquote>
-                -->
+                <p class="work-kind">Real estate · Design + development</p>
+                <h3>Tameer Infra Developers</h3>
+                <p>A site for a construction company that builds and sells its own apartment projects in Aligarh and Lucknow. A 3D tower assembles itself floor by floor as you scroll, and a site visit can be booked from any page.</p>
+                <a class="work-link" href="https://tameer.fyi" target="_blank" rel="noopener noreferrer">tameer.fyi ↗</a>
               </div>
             </article>
-
-            <article class="panel work-item">
-              <a
-                class="work-shot"
-                href="https://abdulsamadwani.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open abdulsamadwani.com"
-              >
-                <img
-                  src="assets/work/abdulsamadwani.jpg"
-                  alt="Abdul Samad Wani homepage: dark technical layout with large headline and a campaign efficiency chart panel"
-                  width="1200"
-                  height="750"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </a>
-              <div class="work-meta">
-                <p class="work-kind">Personal brand · Design + development</p>
-                <h3>Abdul Samad Wani</h3>
-                <p>A site for an independent Google Ads specialist, built to win consulting work. A clear free-consultation offer, a services breakdown, and a results section that keeps illustrative charts clearly apart from confirmed outcomes.</p>
-                <a class="work-link" href="https://abdulsamadwani.com" target="_blank" rel="noopener noreferrer">abdulsamadwani.com ↗</a>
-                <!-- TESTIMONIAL: add only after the client approves the exact wording.
-                <blockquote class="work-quote">
-                  <p>“…”</p>
-                  <footer>Abdul Samad Wani, Google Ads Specialist</footer>
-                </blockquote>
-                -->
-              </div>
-            </article>
-
             <article class="panel work-item">
               <a
                 class="work-shot"
@@ -243,138 +349,88 @@
               <div class="work-meta">
                 <p class="work-kind">Real estate · Design + development</p>
                 <h3>Rockvest</h3>
-                <p>A multilingual property site for a Dubai-based firm selling luxury real estate to international investors. Buyers browse listings by country (Turkey, the UAE, Oman), see citizenship and residency-by-investment options, and reach the team by email or WhatsApp. Owners get their own path to list a property.</p>
+                <p>A multilingual property site for a Dubai-based firm selling luxury real estate to international investors. Buyers browse listings by country and reach the team by email or WhatsApp. Owners get their own path to list a property.</p>
                 <a class="work-link" href="https://rockvest.vercel.app/en" target="_blank" rel="noopener noreferrer">rockvest.vercel.app ↗</a>
-                <!-- TESTIMONIAL: add only after the client approves the exact wording.
-                <blockquote class="work-quote">
-                  <p>“…”</p>
-                  <footer>Name, Role, Rockvest</footer>
-                </blockquote>
-                -->
               </div>
             </article>
-          </div>
-        </section>
-
-        <section class="section problem-section" aria-labelledby="problem-title" data-station="problem">
-          <div class="panel section-heading">
-            <p class="eyebrow">The pattern</p>
-            <h2 id="problem-title">Good traffic, wrong page. Good page, no traffic.</h2>
-          </div>
-
-          <div class="problem-grid">
-            <article class="panel">
-              <h3>Ad spend lands on the homepage</h3>
-              <p>Every campaign points at one generic page that answers none of the searches. You pay full price for the click and lose the visitor in the first three seconds.</p>
-            </article>
-            <article class="panel">
-              <h3>A redesign that wiped out rankings</h3>
-              <p>The new site looks better and ranks worse. URLs changed without redirects, content was cut, and the pages Google trusted are now gone.</p>
-            </article>
-            <article class="panel">
-              <h3>Nobody can say which channel works</h3>
-              <p>Ads, search, and the site report numbers that don't agree. Without conversion tracking you can't tell what to cut, so budget goes where the loudest report says.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section services-section" id="services" aria-labelledby="services-title">
-          <div class="panel section-heading" data-station="seo">
-            <p class="eyebrow">Services</p>
-            <h2 id="services-title">The site and the traffic. One team.</h2>
-            <p>
-              Search, paid ads, design, and code each change the result of the others. A fast,
-              clear page lowers what you pay per click, and a well-structured site ranks more pages.
-              We do all four, so nothing falls between agencies.
-            </p>
-          </div>
-
-          <div class="service-list">
-            <article class="panel service-item" data-station="seo">
-              <span>01</span>
-              <div>
-                <p class="service-tag">Growth</p>
-                <h3>SEO</h3>
-                <p>Technical fixes first: crawlability, indexing, site speed, structured data, and redirects. Then keyword research mapped to pages, content briefs for each one, and internal linking. We report on rankings, organic traffic, and the leads it brings in.</p>
-                <ul class="service-points" aria-label="SEO deliverables">
-                  <li>Technical audit</li>
-                  <li>Keyword map</li>
-                  <li>Content briefs</li>
-                  <li>Local SEO</li>
-                </ul>
+            <article class="panel work-item">
+              <a
+                class="work-shot"
+                href="https://thepureshilajit.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open thepureshilajit.com"
+              >
+                <img
+                  src="assets/work/pureshilajit.jpg"
+                  alt="The Pure Shilajit homepage: dark hero with gold serif wordmark and Shop Now button"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <div class="work-meta">
+                <p class="work-kind">Ecommerce · Design + development</p>
+                <h3>The Pure Shilajit</h3>
+                <p>A premium storefront for Himalayan shilajit resin. The purity evidence (sourcing, lab testing, certificates) is up front, because in supplements that's what decides the sale.</p>
+                <a class="work-link" href="https://thepureshilajit.com" target="_blank" rel="noopener noreferrer">thepureshilajit.com ↗</a>
               </div>
             </article>
-            <article class="panel service-item" data-station="ppc">
-              <span>02</span>
-              <div>
-                <p class="service-tag">Growth</p>
-                <h3>PPC</h3>
-                <p>Google Ads and Microsoft Ads campaigns built around intent: tight ad groups, negative keyword lists, and a landing page for each group of searches. We bid against tracked conversions, not clicks, and review search terms every week.</p>
-                <ul class="service-points" aria-label="PPC deliverables">
-                  <li>Search</li>
-                  <li>Performance Max</li>
-                  <li>Retargeting</li>
-                  <li>Account audits</li>
-                </ul>
+            <article class="panel work-item">
+              <a
+                class="work-shot"
+                href="https://abdulsamadwani.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open abdulsamadwani.com"
+              >
+                <img
+                  src="assets/work/abdulsamadwani.jpg"
+                  alt="Abdul Samad Wani homepage: dark technical layout with large headline and a campaign efficiency chart panel"
+                  width="1200"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </a>
+              <div class="work-meta">
+                <p class="work-kind">Personal brand · Design + development</p>
+                <h3>Abdul Samad Wani</h3>
+                <p>A site for an independent Google Ads specialist, built to win consulting work: a clear free-consultation offer, a services breakdown, and results kept clearly apart from illustrative charts.</p>
+                <a class="work-link" href="https://abdulsamadwani.com" target="_blank" rel="noopener noreferrer">abdulsamadwani.com ↗</a>
               </div>
             </article>
-            <article class="panel service-item" data-station="web">
-              <span>03</span>
-              <div>
-                <p class="service-tag">Build</p>
-                <h3>Web development</h3>
-                <p>Fast, accessible sites on a stack that fits the job: hand-built, headless CMS, WordPress, or Shopify. Clean markup and real Core Web Vitals scores, with analytics and conversion events wired in before launch.</p>
-                <ul class="service-points" aria-label="Development deliverables">
-                  <li>Marketing sites</li>
-                  <li>Ecommerce</li>
-                  <li>CMS builds</li>
-                  <li>Migrations</li>
-                </ul>
-              </div>
-            </article>
-            <article class="panel service-item" data-station="design">
-              <span>04</span>
-              <div>
-                <p class="service-tag">Build</p>
-                <h3>Design</h3>
-                <p>Websites, landing pages, and brand systems designed around one action per page. We start from what your visitors searched for and what they need to see before they act. Then we design that, and test it.</p>
-                <ul class="service-points" aria-label="Design deliverables">
-                  <li>Web design</li>
-                  <li>Landing pages</li>
-                  <li>UI/UX</li>
-                  <li>Brand identity</li>
-                </ul>
-              </div>
-            </article>
+            <!-- TESTIMONIALS / AUTOMATION CASE STUDIES: add only real, client-approved wording and
+                 numbers you can produce on request. -->
           </div>
         </section>
 
         <section class="section approach-section" id="approach" aria-labelledby="approach-title" data-station="approach">
           <div class="panel section-heading compact">
             <p class="eyebrow">Approach</p>
-            <h2 id="approach-title">Measure first, then spend.</h2>
+            <h2 id="approach-title">Map it, test it, then automate it.</h2>
           </div>
-
           <ol class="process-list">
             <li class="panel">
-              <span>Audit</span>
-              <h3>Audit what you have</h3>
-              <p>We go through the site, the ad accounts, and the analytics, and you get a written list of what is broken, what is wasting money, and what to do first.</p>
+              <span>Map</span>
+              <h3>Map the workflow</h3>
+              <p>We sit with the people doing the task and write down every step, tool and exception. You get the map and a list of what's worth automating first.</p>
             </li>
             <li class="panel">
-              <span>Track</span>
-              <h3>Fix the tracking</h3>
-              <p>Conversions are set up and checked before a single budget changes. Until we can see which clicks become leads, every decision is a guess.</p>
+              <span>Test</span>
+              <h3>Build the test set first</h3>
+              <p>Before building, we collect real questions and the right answers from your own work. The assistant has to pass them before it talks to a customer.</p>
             </li>
             <li class="panel">
-              <span>Build</span>
-              <h3>Build and launch</h3>
-              <p>We ship the pages, campaigns, and technical fixes in that order of payoff. Redirects and rankings are protected through every launch.</p>
+              <span>Run</span>
+              <h3>Launch with a person in the loop</h3>
+              <p>At first, a person checks what the agent sends and takes over anything unclear. Automation expands only where it has been right.</p>
             </li>
             <li class="panel">
-              <span>Grow</span>
-              <h3>Report, then hand over</h3>
-              <p>Monthly reports in plain numbers: traffic, cost, leads. The accounts, code, and analytics stay in your name from day one, so you can leave whenever you like.</p>
+              <span>Hand over</span>
+              <h3>Hand over, in your name</h3>
+              <p>Workflows, API keys and accounts are yours from day one, with a runbook for each flow. You can leave whenever you like.</p>
             </li>
           </ol>
         </section>
@@ -382,21 +438,15 @@
         <section class="section contact-section" id="contact" aria-labelledby="contact-title" data-station="contact">
           <div class="panel contact-main">
             <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Start with a short call about your site.</h2>
+            <h2 id="contact-title">Start with the task your team repeats every day.</h2>
             <p>
-              Bring the campaign that spends and doesn't convert, the redesign that lost its
-              rankings, or the site you need built properly the first time. We'll tell you what
-              we'd fix first.
+              Bring the enquiry that waits too long for a reply, the spreadsheet someone updates by
+              hand, or the question everyone asks the same person. We'll tell you what we'd automate
+              first, and what we wouldn't.
             </p>
-
             <p class="contact-hint">
-              Got one of our audits by email? Reply to it, or book a slot and we'll go through the
-              findings with you, one by one.
-            </p>
-
-            <p class="contact-hint">
-              Thirty minutes if you want us to look through your site and accounts with you.
-              Fifteen if you just want to work out whether we're a fit.
+              Thirty minutes if you want to walk through a workflow with us. Fifteen if you just
+              want to work out whether we're a fit.
             </p>
 
             <div class="contact-actions">
@@ -423,7 +473,7 @@
       </main>
 
       <footer class="site-footer">
-        <p>Fullstacktics: SEO, PPC, web development and design.</p>
+        <p>Fullstacktics: AI assistants and workflow automation.</p>
         <a href="mailto:ammar@fullstacktics.com">ammar@fullstacktics.com</a>
       </footer>
     </div>

@@ -1,42 +1,49 @@
 # JOURNEY.md — fullstacktics.com
 
-Positioning (2026-11-15): **SEO + PPC & web development + design agency.** Supersedes the
-three-pillar production-AI positioning (2026-09-03) and the four-pillar one (2026-08-13); both plan
-docs in `.design-foundations/plans/` are dated records, not live spec. Visual DNA is unchanged.
+Positioning (2026-12-14): **AI assistants + workflow automation, for any business.** RAG
+assistants over the client's own documents, WhatsApp/web agents that call tools and hand off to a
+person, and n8n / Make automations between the tools a business already uses. Supersedes the
+SEO/PPC/web/design positioning (2026-11-15), which is dropped from the page entirely, as well as
+the earlier 2026-09-03 and 2026-08-13 docs in `.design-foundations/plans/` (dated records, not
+live spec).
 
 ---
 
 ## Job
 
-**Primary entry: outbound audit email.** `../ads_audit` sends prospects (mostly small service
-businesses, e.g. Hajj/Umrah travel agencies) a findings report about their ads, tracking and site.
-They click through to see *who sent this and whether they can actually do the work*.
+**Job story:** When my team spends its day answering the same enquiries and retyping the same
+data, I want to see that someone can automate it without making things up or locking me in, so I
+can decide whether a 15-minute call is worth it.
 
-**Job story:** When an agency I've never heard of emails me an audit of my ads and site, I want to
-see real work they've shipped and how they'd go about fixing my problem, so I can decide whether a
-reply is worth my time.
+**Binding constraint: anxiety** ("AI will say something wrong to my customers", "it's hype", "we'll
+be locked in"). The page answers with mechanisms (citations, a test set before launch, human
+handoff), a concrete trace of one run, and ownership terms (accounts and keys in the client's name).
 
-**Binding constraint: anxiety** ("cold email, probably spam", "agencies overpromise", "we'll be
-locked in"). The page answers with live, clickable work, specific mechanisms, and ownership terms.
+**Proof status (be honest about it):** the WhatsApp agent is built but not yet live for a client.
+Until it is, the page describes it in text and shows only a trace labelled as an illustration.
+Make no claims that it runs for Tameer, Rockvest, or anyone else. When a pilot goes live, add it to
+Work with numbers you can produce on request.
 
 ## Section order
 
-| # | Section | Job |
-|---|---|---|
-| 1 | Hero | Site + traffic as one problem; CTA → email, secondary → `#work` |
-| 2 | Capability strip (6) | SEO · PPC · Web development · Design · Landing pages · Conversion tracking |
-| 3 | **Work** | Proof directly after the hero: live client sites with screenshots, links out |
-| 4 | Problem (3) | Ads on the homepage · redesign lost rankings · no attribution (mirrors audit findings) |
-| 5 | Services (4) | SEO, PPC (tag: Growth) · Web development, Design (tag: Build), each with deliverable chips |
-| 6 | Approach (4) | Audit · Track · Build · Report + hand over (accounts stay in client's name) |
-| 7 | Contact | Audit-recipient line, 15/30 min booking, email |
+Each section's `data-station` matches a `data-chapter` in the agent trace (see README).
 
-**Work section:** `assets/work/*.jpg` are 1200x750 homepage captures. Testimonial `<blockquote
-class="work-quote">` blocks are present but **commented out**: uncomment only with wording the client
-has approved. Never publish invented or unapproved quotes or metrics.
+| # | Section | `data-station` | Job |
+|---|---|---|---|
+| 1 | Hero | hero | Messages + copy-paste → flow; CTA → email, secondary → `#services` |
+| 2 | Capability strip (6) | (none) | Knowledge assistants · WhatsApp agents · n8n · Make · CRM and Sheets sync · Human handoff |
+| 3 | Where time leaks (3) | leaks | Slow first reply · answers buried in PDFs · data retyped into three tools |
+| 4 | Services (4) | services | Knowledge assistant, Messaging agents (Assist) · Workflow automation, Integrations + handover (Automate) |
+| 5 | Inside an agent | agent | Message → Retrieve → Tool call → Reply → **Person, if needed** |
+| 6 | Work | work | Websites we built (Tameer, Rockvest, The Pure Shilajit, Abdul Samad Wani), labelled as sites, not automation |
+| 7 | Approach (4) | approach | Map · Test set first · Person in the loop · Hand over in your name |
+| 8 | Contact | contact | 15/30 min booking, email |
 
-**Hero diagram:** Visitor path: Query, Click, Page, Action, **Tracked lead** (inverted fill). The
-`:not(:last-child)` connector guard in `styles.css` is still load-bearing.
+**Work section:** `assets/work/*.jpg` are 1200x750 homepage captures. Add testimonials or
+automation case studies only with wording and numbers the client has approved.
+
+**Agent trace:** a sample run, labelled "for illustration, not a real customer" in the terminal
+itself. It must not show numbers that read like results (response times, conversion rates).
 
 ## SEO (the site is its own case study)
 
@@ -52,55 +59,44 @@ and `/30min` once, at contact.
 
 ## Visual DNA
 
-**Aesthetic direction: editorial technical.** Refined restraint (generous vertical rhythm, wide type
-scale, near-monochrome) crossed with industrial utility (mono for data and labels, never for
-decoration). Not "clean and modern" — that is the absence of a direction.
+**Aesthetic direction: editor / terminal.** Gruvbox (2026-12-14), the palette of the editors
+our audience's developers already use. It is warm, low-glare and retro without being a costume.
+The pinned agent trace is the page's one moving part, and it shows the product itself (a run of
+an agent) rather than decoration. A 3D Blender stage (fluid in clay channels) was built and
+removed on 2026-12-14: it was too much motion for what it said.
 
-**Hierarchy ladder, in strict order (Kadavy ch. 7):** white space → size → weight → color. The
-previous design built hierarchy with a warm orange accent on eyebrows, numbers, links, and titles;
-that is the weakest rung, which is why it read as brand template rather than editorial. Color is now
-demoted to a *state* tool.
+**Themes:** System (default) / Light / Dark. The header switch writes `localStorage.theme`, and an
+inline head script applies it before paint. Dark tokens are duplicated in `styles.css` for
+`[data-theme="dark"]` and `prefers-color-scheme: dark`, so edit both.
 
-- **White space.** `--space-3xl` (up to 11rem) sets section rhythm. This single change does more for
-  the premium read than any color decision.
-- **Size.** Perfect fourth (1.333). `--step-4` exists solely for the `h1`, which now sits a full tier
-  above any `h2` — previously they shared a tier, which is why the old hero had two focal points.
-- **Weight.** Two weights only: 400 body, 500 headings.
-- **Color.** Near-monochrome. Off-white ground (`#f6f5f2`), warm near-black ink (`#0b0b0a`) — never
-  pure `#000`/`#fff`, which read flat (ch. 9: pure black "nearly does not exist in nature").
+**Hierarchy ladder (Kadavy ch. 7):** white space → size → weight → colour. Orange (`--accent`) is
+for eyebrows, links and the primary button only. Yellow marks the `h1` highlight and the
+numbered badges. Red (`--warn`) appears only on the "where time leaks" cards.
 
-**The single chromatic value is `--focus-ring`.** Keyboard focus must be unmistakable and must not be
-confusable with hover, so it gets the only hue on the page — blue, the conventional focus color.
-Hover shifts underline thickness instead of hue.
+**Focus:** `--focus-ring` is Gruvbox blue (`#076678` light, `#83a598` dark). No other UI element
+uses blue, so focus can't be confused with hover.
 
-**Contrast contract (verified):**
+**Contrast contract (verified 2026-12-14, on `--bg` unless noted):**
 
 | Pair | Light | Dark | Min |
 |---|---|---|---|
-| `--text` on `--bg` | 18.06:1 | 17.42:1 | 4.5 |
-| `--muted` on `--bg` | 7.07:1 | 8.08:1 | 4.5 |
-| `--on-accent` on `--accent-solid` | 18.08:1 | 17.42:1 | 4.5 |
-| `--soft` as a border | 4.23:1 | 5.33:1 | 3.0 |
+| `--text` | 10.22 | 10.75 | 4.5 |
+| `--muted` | 7.78 | 8.59 | 4.5 |
+| `--soft` (text-safe) | 5.74 | 5.30 | 4.5 |
+| `--soft` on `--surface` | 5.92 | 4.72 | 4.5 |
+| `--accent` | 5.40 | 5.84 | 4.5 |
+| `--on-accent` on `--accent-solid` | 5.40 | 5.84 | 4.5 |
+| `--line-strong` (control borders) | 3.24 | 3.03 | 3.0 |
+| terminal syntax colours on `--term-bg` | ≥ 4.5 | ≥ 5.9 | 4.5 |
 
-> **`--soft` is a border token.** It clears the 3:1 non-text minimum but **not** the 4.5:1 body-text
-> minimum. It must never carry text. All text uses `--text` or `--muted`. This is the easiest rule in
-> the file to break by accident, because `--soft` looks like a text color.
+> Gruvbox light's stock `fg4` (`#7c6f64`, 4.29:1), `green` (`#79740e`, 4.42:1) and `yellow`
+> (`#b57614`, 3.43:1) fail 4.5:1 as text on the light ground. `--soft` uses `fg3` instead, and the
+> terminal uses darkened green/yellow. Don't "restore" the stock values.
 
-> **`.button-secondary` borders use `--soft`, never `--line`.** `--line` composites to ~1.4:1, well
-> below the 3:1 a control boundary must clear. The previous revision fixed this scoped to the contact
-> panel only; it is now global.
+**Layout:** content sits in a left column (`--content`, 32rem). On ≥1100px the agent trace is
+pinned in the right column. Rounded panels and pill chips are kept from the previous theme.
 
-**Layout:** 12-column grid on the shell. Hero is an asymmetric 7/5 (copy `1 / 8`, panel `9 / 13`);
-section headings occupy the left columns with a deliberately empty right gutter. The previous
-near-symmetric layout read as a template. Square corners throughout — fully-rounded pills were the
-strongest SaaS-template tell on the old page. No background gradients, no grid overlay, no global
-shadow: elevation comes from surface value and hairlines.
-
-**Fonts:** Inter + Intel One Mono retained, roles changed. Inter is a display face here at
-`--step-4`/weight 500/`-0.035em`; `cv05` and `ss03` are enabled to move it off its default
-neutrality. Tracking is set per level rather than as one blanket value — the old `-0.04em` applied to
-small sizes was actively harmful. Mono carries all eyebrows, numbers, labels, strip, and button text:
-it is *honest* here, since this is a company that reads traces.
+**Fonts:** Jost (display + body) and Intel One Mono (eyebrows, labels, numbers, terminal).
 
 ---
 
