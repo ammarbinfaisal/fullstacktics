@@ -326,12 +326,13 @@ let first = true;
 
 function frame(st) {
   const p = st.holder.position;
+  const heroLift = st === stations.hero ? 0.9 : 0;
   if (wide) {
-    desiredLook.set(p.x - 3.9, p.y + 0.1, p.z);
-    desiredPos.set(p.x - 3.9 + pointerSmooth.x * 0.6, p.y + 0.9 - pointerSmooth.y * 0.35, p.z + 17.5);
+    desiredLook.set(p.x - 3.9, p.y + 0.1 - heroLift, p.z);
+    desiredPos.set(p.x - 3.9 + pointerSmooth.x * 0.6, p.y + 0.9 - heroLift - pointerSmooth.y * 0.35, p.z + 17.5);
   } else {
-    desiredLook.set(p.x, p.y - 2.2, p.z);
-    desiredPos.set(p.x + pointerSmooth.x * 0.3, p.y + 0.2, p.z + 20.5);
+    desiredLook.set(p.x, p.y - 2.2 - heroLift, p.z);
+    desiredPos.set(p.x + pointerSmooth.x * 0.3, p.y + 0.2 - heroLift, p.z + 20.5);
   }
 }
 
